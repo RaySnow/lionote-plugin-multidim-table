@@ -1,0 +1,223 @@
+.board-group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 0 7px;
+  min-height: 28px;
+  max-width: min(16em, 50vw);
+  min-width: 0;
+  border-radius: 5px;
+  color: var(--label);
+}
+.board-group span, .board-name {
+  min-width: 0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.board-group svg { flex: none; }
+.board-group:hover { background: var(--hover); }
+.board-group:focus-within { outline: 2px solid var(--focus, var(--primary)); outline-offset: -2px; }
+.board-picker {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+.board-picker option { color: var(--ink); background: var(--paper); }
+.board-setup {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+  padding: var(--gut);
+  gap: 12px;
+  color: var(--sub);
+  overflow: auto;
+}
+.board-setup p { margin: 0; text-align: center; }
+.board-setup .board-choose { max-width: 100%; text-overflow: ellipsis; }
+.table-board {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  padding: 12px var(--gut) 8px;
+  min-height: 0;
+  min-width: 0;
+  overflow: auto;
+  background: var(--paper);
+}
+/* 整列留作投放区。只给列头和实际卡片区域上底色。 */
+.board-column {
+  --wash: color-mix(in srgb, var(--tone) 9%, var(--paper));
+  flex: 1 0 min(15em, 100%);
+  max-width: min(28em, 100%);
+  min-width: 0;
+  min-height: 9em;
+  display: flex;
+  flex-direction: column;
+}
+.board-header {
+  border-radius: 8px 8px 0 0;
+  background: var(--wash);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 7px 2px 10px;
+  min-height: 33px;
+}
+.board-header > svg { color: var(--tone); flex: none; stroke-width: 2.2; }
+.board-name {
+  margin: 0;
+  font-size: var(--fs);
+  font-weight: 500;
+  color: var(--label);
+}
+.board-count {
+  color: var(--sub);
+  font-size: var(--sm);
+  font-variant-numeric: tabular-nums;
+}
+.board-header .board-plus { margin-inline-start: auto; }
+.board-header .board-plus:hover { background: var(--paper); }
+.board-lane {
+  background: var(--wash);
+  border-radius: 0 0 8px 8px;
+  padding: 4px 7px 7px;
+  min-height: 0;
+  overflow-y: auto;
+}
+.board-lane > :is(.board-item, .drop-slot) + * { margin-top: 7px; }
+.board-lane .board-quick {
+  display: flex;
+  gap: 4px;
+  justify-content: center;
+  align-items: center;
+  padding: 6px;
+  min-height: 36px;
+  width: 100%;
+  color: var(--sub);
+  border: 1px dashed color-mix(in srgb, var(--sub) 34%, var(--wash));
+  border-radius: 6px;
+}
+.board-lane .board-quick:hover { background: var(--paper); color: var(--ink); }
+.board-item, .drag-preview {
+  position: relative;
+  background: var(--paper);
+  border: 1px solid color-mix(in srgb, var(--line) 75%, var(--wash, var(--paper)));
+  border-radius: 8px;
+  box-shadow: 0 1px 2px color-mix(in srgb, var(--ink) 4%, transparent);
+  user-select: none;
+}
+.board-item:not(.is-dragging):is(:hover, :focus-within) {
+  border-color: color-mix(in srgb, var(--tone) 48%, var(--line));
+}
+.board-item button:focus-visible { outline-offset: -2px; }
+button.board-card, button.board-card:hover {
+  width: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px;
+  align-items: start;
+  text-align: start;
+  border-radius: inherit;
+  background: var(--paper);
+  color: var(--ink);
+  white-space: normal;
+  padding: 9px 10px;
+  cursor: grab;
+}
+.board-title {
+  padding-inline-end: 18px;
+  color: var(--label);
+  font-weight: 500;
+  line-height: 1.5;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.board-info, .board-date {
+  display: flex;
+  align-items: center;
+  gap: 5px 10px;
+  font-size: var(--sm);
+  line-height: 1.5;
+  color: var(--sub);
+  flex-wrap: wrap;
+}
+.board-tag {
+  background: color-mix(in srgb, var(--chip) 12%, var(--paper));
+  color: color-mix(in srgb, var(--chip) 38%, var(--ink));
+  padding: 1px 6px;
+  border-radius: 4px;
+  overflow-wrap: anywhere;
+}
+.board-date { gap: 4px; font-variant-numeric: tabular-nums; }
+.board-number { overflow-wrap: anywhere; }
+.board-item .board-move {
+  position: absolute;
+  top: 3px;
+  inset-inline-end: 3px;
+  color: var(--sub);
+  background: var(--paper);
+}
+.board-item .board-move:hover { background: var(--soft); color: var(--ink); }
+@media (hover: hover) and (pointer: fine) {
+  .board-item:not(:hover, :focus-within) .board-move { opacity: 0; pointer-events: none; }
+}
+.drag-preview {
+  position: fixed;
+  inset: 0 auto auto 0;
+  pointer-events: none;
+  z-index: 50;
+  box-shadow: 0 6px 18px -3px var(--shadow);
+}
+.drag-preview .board-card { pointer-events: none; }
+.table-board.dragging, .table-board.dragging * { cursor: grabbing; }
+.table-board.dragging .board-move { visibility: hidden; }
+.table-board.dragging .board-lane { overflow-anchor: none; }
+.board-item.is-dragging { opacity: .35; }
+.board-lane.is-target .board-quick { display: none; }
+.board-lane .drop-slot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--tone) 8%, var(--wash));
+  border-radius: 8px;
+  border: 1px dashed color-mix(in srgb, var(--tone) 68%, var(--wash));
+  pointer-events: none;
+}
+.drop-slot span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: var(--sm);
+  font-weight: 500;
+  color: color-mix(in srgb, var(--tone) 40%, var(--ink));
+}
+.drop-slot .covered { visibility: hidden; }
+.board-dialog p { max-height: 4.5em; overflow: auto; overflow-wrap: anywhere; }
+.board-dialog select { text-overflow: ellipsis; }
+@media (max-width: 700px) {
+  .table-board { gap: 8px; }
+  .board-column { flex-basis: min(13.5em, 93%); }
+  .board-lane { padding: 4px 5px 5px; }
+  .board-card .board-info { column-gap: 6px; }
+  button.board-card, button.board-card:hover { padding: 8px; }
+}
+@media (max-width: 480px) {
+  .board-column { flex-basis: min(18em, 93%); }
+  .board-add span { display: none; }
+  .board-group { max-width: min(11em, 47vw); }
+}
+@media (any-pointer: coarse) {
+  .board-item .board-move, .board-header .board-plus, .board-lane .board-quick {
+    min-height: 44px;
+    min-width: 44px;
+    opacity: 1;
+    pointer-events: auto;
+  }
+  .board-title { padding-inline-end: 40px; }
+}

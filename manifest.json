@@ -1,0 +1,21 @@
+{
+  "id": "studio.multidim-table",
+  "name": "多维表格",
+  "description": "在笔记里用表格编辑记录，切换看板视图按单选字段分组，保存后在正文显示摘要。",
+  "version": "1.0.0",
+  "minSdkVersion": "1.0.0",
+  "platforms": ["windows"],
+  "permissions": ["blocks.read", "blocks.commit"],
+  "network": {"enabled": false},
+  "views": [{"id": "database.editor", "entry": "index.html"}],
+  "contributions": [
+    {
+      "id": "insert-database",
+      "slot": "editor.block",
+      "type": "database",
+      "schemaVersion": 1,
+      "title": "多维表格",
+      "view": "database.editor"
+    }
+  ]
+}
